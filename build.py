@@ -95,8 +95,7 @@ def build():
         with Image.open(ROOT / "assets/modified" / (name + ".png")) as modified:
             assert decode(output[offset:offset + size]) == modified.tobytes("raw", "BGR")
     BUILD.mkdir(exist_ok=True)
-    for slot in "ab":
-        (BUILD / f"logo_{slot}.img").write_bytes(output)
+    (BUILD / "logo.img").write_bytes(output)
     return output
 
 

@@ -4,14 +4,14 @@
 
 ![Заставка](assets/modified/logo_boot.png)
 
-## Готові образи
+## Готовий образ
 
-Завантажте `logo_a.img` і `logo_b.img` зі [сторінки релізу](https://github.com/TaZ1kS/berlin-pig-bootlogo/releases/tag/v1.0.0). Кожен файл має розмір 32 МіБ. Вони побайтово однакові.
+Завантажте [logo.img з останнього релізу](https://github.com/TaZ1kS/berlin-pig-bootlogo/releases/latest/download/logo.img). Один образ розміром 32 МіБ підходить для обох слотів.
 
-На Motorola Edge 20 з розблокованим завантажувачем перейдіть у bootloader fastboot. З каталогу із завантаженими файлами виконайте:
+На Motorola Edge 20 з розблокованим завантажувачем перейдіть у bootloader fastboot. З каталогу із завантаженим образом виконайте:
 
 ```sh
-fastboot flash logo_a logo_a.img && fastboot flash logo_b logo_b.img && fastboot reboot
+fastboot flash logo_a logo.img && fastboot flash logo_b logo.img && fastboot reboot
 ```
 
 ## Збірка
@@ -22,10 +22,10 @@ fastboot flash logo_a logo_a.img && fastboot flash logo_b logo_b.img && fastboot
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python build.py
-sha256sum build/logo_{a,b}.img
+sha256sum build/logo.img
 ```
 
-Очікуваний SHA-256 основної збірки для кожного слота:
+Очікуваний SHA-256 образу:
 
 ```text
 55f716b2302539666d73b7192643dbaf29e58f2388a627e0c15b8bc6f5feed1b
